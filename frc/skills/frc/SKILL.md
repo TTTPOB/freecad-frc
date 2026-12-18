@@ -37,6 +37,8 @@ fd -e py examples
 
 Inspect the matching script before running `frc exec PATH`. Examples open new unsaved documents; dimensions are in mm.
 
+On Windows, a synchronous script running with FreeCAD in the background temporarily suppresses main-window activation. Let it finish before asking the user to interact with the window.
+
 ## Interrupted work
 
 A timeout can leave edits running or partially applied. Do not resubmit blindly. If given an ID, use `frc job status ID --kind task` and `frc job result ID --kind task` for a GUI task; use `--kind async` for an async job. Inspect the document before deciding what remains.

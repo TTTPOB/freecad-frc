@@ -79,6 +79,8 @@ frc setup skill dsh
 
 Install the skill for `dsh`, `codex`, `claude` or `opencode`. `--dest` selects the complete skill directory. Reinstalling preserves local edits unless you pass `--force`. From the installed skill directory, use `fd -e py examples` to find runnable scripts and `rg -n 'constraint' references` to find modeling guidance.
 
+On Windows, if FreeCAD is in the background when a synchronous script starts, `frc` temporarily prevents the main window from taking focus as documents switch. The view still updates. Wait for the script to finish before activating FreeCAD manually. This does not cover asynchronous jobs or delayed GUI callbacks.
+
 ### Client paths and FreeCAD paths
 
 `-o` writes on the client. Paths used by a script run inside FreeCAD refer to the desktop machine. Upload and download take an explicit host path:
