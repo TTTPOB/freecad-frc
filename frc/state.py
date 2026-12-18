@@ -90,6 +90,9 @@ def _has_table(db: sqlite3.Connection, table: str) -> bool:
 def _write(path: Path, *statements: _Statement, create: bool = True) -> None:
     batch = (*_MIGRATIONS, *statements)
     if (address := os.environ.get("DSH_SQLITE_BROKER")) is not None:
+        if not hasattr(socket, "AF_UNIX"):
+            raise ConfigError("state_broker_failed", f"SQLite broker at {address} needs Unix sockets",
+                              stage="session")
         # Check the schema without opening a local write connection.
         with _open_state(path):
             pass
@@ -156,6 +159,11 @@ def set_session_instance(session: Session, instance: str) -> None:
             )
         """, (session[0], MAX_SESSIONS_PER_HARNESS)),
     )
+
+
+def prepare_launch() -> None:
+    """Check state writes before creating a process we need to track."""
+    _write(state_db_path())
 
 
 def record_started(

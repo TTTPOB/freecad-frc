@@ -1,0 +1,2 @@
+import os
+result = dict(pid=os.getpid(), token=getattr(App, '_frc_launch', None))

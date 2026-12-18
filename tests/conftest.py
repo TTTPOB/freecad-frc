@@ -17,6 +17,8 @@ def no_state_broker(monkeypatch):
 def fake_broker(tmp_path, monkeypatch):
     @contextmanager
     def serve(db_path, *, error=None):
+        if not hasattr(socket, "AF_UNIX"):
+            pytest.skip("The state broker uses Unix sockets")
         address = tmp_path / "broker.sock"
         monkeypatch.setenv("DSH_SQLITE_BROKER", str(address))
         before = []

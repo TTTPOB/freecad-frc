@@ -1,0 +1,7 @@
+import FreeCAD
+from rpc_server import rpc_server as _rpc
+
+if _rpc.rpc_server_instance and _rpc.rpc_server_instance.server_address[1] != {port}:
+    _rpc.stop_rpc_server()
+_rpc.start_rpc_server({port})
+FreeCAD._frc_launch = {token!r}

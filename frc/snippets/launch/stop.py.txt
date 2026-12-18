@@ -1,0 +1,6 @@
+import os
+from PySide import QtCore
+
+result = dict(pid=os.getpid(), managed=hasattr(App, '_frc_launch'))
+if result['managed'] and result['pid'] == {pid}:
+    QtCore.QTimer.singleShot(150, Gui.getMainWindow().close)
