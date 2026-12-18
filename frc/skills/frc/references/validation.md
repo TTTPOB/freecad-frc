@@ -24,5 +24,6 @@ Expect a valid shape, one solid, no invalid features and positive volume. Compar
 | Plate | 80 × 50 × 8 | (80 × 50 − π × 6²) × 8 |
 | Bracket | 70 × 40 × 55 | 40 × 6 × (70 + 55 − 6) |
 | Shaft | 36 × 36 × 85 | π × (18² × 25 + 10² × 60) |
+| Seat | 48 × 32 × 12 | (48 × 32 − (4 − π) × 3²) × 12 − π × 8² × 4 |
 
 On a working copy, change a driving dimension and verify its dependents, then restore the intended values and recompute. Inspect the view for misplaced holes, reversed cuts or visible operands. Report measured values and state any checks you could not run.
