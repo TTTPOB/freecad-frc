@@ -1,6 +1,6 @@
 ---
 name: frc
-description: Use the frc CLI to inspect and edit a running FreeCAD instance, build parametric parts with Sketcher, PartDesign or Part, verify geometry, capture views and export files.
+description: Use the frc CLI to inspect and edit a running FreeCAD instance, build parametric parts with Sketcher, PartDesign or Part, assemble components with native Assembly joints, verify geometry, capture views and export files.
 ---
 
 # FreeCAD with frc
@@ -25,6 +25,8 @@ frc export --format stl -o model.stl
 Keep FCStd for editable history, STEP for solid exchange and STL for a mesh.
 
 ## Choose a starting point
+
+For native assemblies, component links, joints or motion checks, read [Assembly](references/assembly.md) before creating or editing constraints.
 
 From this skill's directory, search by feature or constraint. Use Sketcher for constrained profiles, PartDesign for a single solid with ordered features, and Part for independently editable operands.
 
