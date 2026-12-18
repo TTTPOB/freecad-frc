@@ -90,12 +90,12 @@ def _has_table(db: sqlite3.Connection, table: str) -> bool:
 def _write(path: Path, *statements: _Statement, create: bool = True) -> None:
     batch = (*_MIGRATIONS, *statements)
     if (address := os.environ.get("DSH_SQLITE_BROKER")) is not None:
-        if not hasattr(socket, "AF_UNIX"):
-            raise ConfigError("state_broker_failed", f"SQLite broker at {address} needs Unix sockets",
-                              stage="session")
         # Check the schema without opening a local write connection.
         with _open_state(path):
             pass
+        if not hasattr(socket, "AF_UNIX"):
+            raise ConfigError("state_broker_failed", f"SQLite broker at {address} needs Unix sockets",
+                              stage="session")
         request = {
             "db": str(path.absolute()),
             "statements": [{"sql": sql, "params": params} for sql, params in batch],
