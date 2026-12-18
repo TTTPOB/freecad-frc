@@ -1,0 +1,11 @@
+import os
+
+active = App.ActiveDocument
+result.update(
+    pid=os.getpid(),
+    version=".".join(App.Version()[:3]),
+    gui=bool(App.GuiUp),
+    active_document=active.Name if active else None,
+    documents=[dict(name=d.Name, label=d.Label, objects=len(d.Objects))
+               for d in App.listDocuments().values()],
+)
