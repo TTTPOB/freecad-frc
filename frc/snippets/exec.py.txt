@@ -1,0 +1,26 @@
+def _frc_execute(source):
+    import contextlib
+    import io
+    import json
+
+    namespace = dict(__name__="__main__", App=App, Gui=Gui, FreeCAD=App, FreeCADGui=Gui, result={})
+    stdout, stderr = io.StringIO(), io.StringIO()
+    try:
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            exec(compile(source, "<frc>", "exec"), namespace)
+            value = namespace["result"]
+            if not isinstance(value, dict):
+                raise TypeError("result must be a dictionary")
+            encoded = json.dumps(
+                dict(result=value, stdout=stdout.getvalue(), stderr=stderr.getvalue()), allow_nan=False
+            )
+    except BaseException:
+        # Re-raise so the add-on can roll back document changes.
+        import traceback
+        print("FRC:" + json.dumps(dict(stdout=stdout.getvalue(), stderr=stderr.getvalue(),
+                                       traceback=traceback.format_exc())))
+        raise
+    print("FRC:" + encoded)
+
+
+_frc_execute(__FRC_SOURCE__)
