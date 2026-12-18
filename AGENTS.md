@@ -6,8 +6,10 @@ Read `docs/adr/` before changing behaviour.
 ## Decisions
 
 - Record significant decisions before implementation under `docs/adr/` as
-  `YYYY-MM-DD-<slug>.md`, titled `# ADR YYYY-MM-DD：<decision>`. Add a link to
-  `docs/adr/README.md`. Include the problem, decision, and trade-offs.
+  `YYYY-MM-DD-<slug>.md`, titled `# ADR YYYY-MM-DD：<decision>`. Include the
+  problem, decision, and trade-offs.
+- Never maintain document lists or inventories. Discover material from the
+  current tree with `fd -e md` or `rg -n '^# ADR ' docs/adr`.
 - Preserve accepted decisions. For a replacement, add a new record and mark
   the old one `状态：已被 [ADR ...](<file>) 取代。`.
 
