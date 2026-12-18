@@ -2,7 +2,6 @@ def _frc_execute(source):
     import contextlib
     import io
     import json
-    import sys
 
     namespace = dict(__name__="__main__", App=App, Gui=Gui, FreeCAD=App, FreeCADGui=Gui, result={})
     stdout, stderr = io.StringIO(), io.StringIO()
@@ -10,11 +9,12 @@ def _frc_execute(source):
         with contextlib.ExitStack() as stack:
             stack.enter_context(contextlib.redirect_stdout(stdout))
             stack.enter_context(contextlib.redirect_stderr(stderr))
-            # Switching MDI views can activate the Windows top-level window.
-            if sys.platform == "win32" and not Gui.getMainWindow().isActiveWindow():
+            # Switching MDI views can activate the main window.
+            main = Gui.getMainWindow()
+            if not main.isActiveWindow():
                 from PySide import QtCore
 
-                window = Gui.getMainWindow().windowHandle()
+                window = main.windowHandle()
                 flag = QtCore.Qt.WindowDoesNotAcceptFocus
                 if not window.flags() & flag:
                     window.setFlag(flag, True)

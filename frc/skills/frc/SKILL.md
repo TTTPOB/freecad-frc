@@ -37,7 +37,7 @@ fd -e py examples
 
 Inspect the matching script before running `frc exec PATH`. Examples open new unsaved documents; dimensions are in mm.
 
-On Windows, a synchronous script running with FreeCAD in the background temporarily suppresses main-window activation. Let it finish before asking the user to interact with the window.
+When FreeCAD is in the background, `frc` asks Qt to suppress main-window activation during synchronous scripts. Let it finish before asking the user to interact with the window.
 
 ## Interrupted work
 

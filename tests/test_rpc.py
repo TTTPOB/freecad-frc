@@ -73,8 +73,7 @@ result[App] = [Gui is FreeCADGui, 2**40]
 
 
 @pytest.mark.parametrize("active, initial, during", [(False, 2, 3), (True, 2, 2), (False, 3, 3)])
-def test_windows_focus_during_script(monkeypatch, active, initial, during):
-    monkeypatch.setattr(sys, "platform", "win32")
+def test_focus_during_script(monkeypatch, active, initial, during):
     qt = SimpleNamespace(WindowDoesNotAcceptFocus=1)
     monkeypatch.setitem(sys.modules, "PySide", SimpleNamespace(QtCore=SimpleNamespace(Qt=qt)))
 
