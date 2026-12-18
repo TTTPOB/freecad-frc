@@ -24,6 +24,19 @@ frc export --format stl -o model.stl
 
 Keep FCStd for editable history, STEP for solid exchange and STL for a mesh.
 
+## Opening existing files
+
+Check whether the file is already open by comparing document `FileName`
+values with the target path. Reuse the matching document when available.
+
+- For projects the user will continue working on, prefer `Gui.loadFile(path)`.
+  This also updates FreeCAD's recent files and working directory.
+- For temporary inspection or background validation, use
+  `App.openDocument(path, hidden=True)`.
+
+`Gui.loadFile()` returns `None`. After opening, identify the document by
+its `FileName` before working with it.
+
 ## Choose a starting point
 
 For native assemblies, component links, joints or motion checks, read [Assembly](references/assembly.md) before creating or editing constraints.
