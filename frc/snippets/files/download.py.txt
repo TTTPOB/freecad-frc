@@ -1,0 +1,4 @@
+import base64
+from pathlib import Path
+
+result["data"] = base64.b64encode(Path(params["remote"]).read_bytes()).decode("ascii")

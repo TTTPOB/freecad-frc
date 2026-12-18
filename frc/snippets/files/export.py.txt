@@ -1,0 +1,38 @@
+import base64
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+doc = App.getDocument(params["doc"]) if params["doc"] else App.ActiveDocument
+if doc is None:
+    raise RuntimeError("No active document")
+doc.recompute()
+fmt = params["fmt"]
+with TemporaryDirectory() as directory:
+    if fmt == "fcstd":
+        path = Path(directory) / "model.FCStd"
+        doc.saveCopy(str(path))
+    else:
+        objects = []
+        for obj in doc.Objects:
+            if not obj.Visibility or not hasattr(obj, "Shape") or obj.Shape.isNull():
+                continue
+            # A Body already includes its tip; exporting both duplicates geometry.
+            parent = obj.getParentGeoFeatureGroup()
+            if parent is None or not parent.isDerivedFrom("PartDesign::Body"):
+                objects.append(obj)
+        if not objects:
+            raise RuntimeError("No visible shapes to export")
+        path = Path(directory) / ("model." + fmt)
+        if fmt == "step":
+            import Part
+            Part.export(objects, str(path))
+        elif fmt == "stl":
+            import Mesh
+            Mesh.export(objects, str(path))
+        else:
+            raise ValueError("Expected step, stl or fcstd")
+    data = path.read_bytes()
+    if not data:
+        raise RuntimeError("FreeCAD produced an empty export")
+    result["data"] = base64.b64encode(data).decode("ascii")
+    result["document"] = doc.Name

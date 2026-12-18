@@ -1,0 +1,6 @@
+import base64
+from pathlib import Path
+
+path = Path(params["remote"])
+path.parent.mkdir(parents=True, exist_ok=True)
+result["bytes"] = path.write_bytes(base64.b64decode(params["data"]))

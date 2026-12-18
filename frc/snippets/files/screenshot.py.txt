@@ -1,0 +1,15 @@
+import base64
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+doc = Gui.activeDocument()
+view = doc.activeView() if doc else None
+if not hasattr(view, "saveImage"):
+    raise RuntimeError("Bring a 3D view to the front")
+with TemporaryDirectory() as directory:
+    path = Path(directory) / "view.png"
+    view.saveImage(str(path), 1280, 960, "Current")
+    data = path.read_bytes()
+    if not data:
+        raise RuntimeError("FreeCAD produced an empty screenshot")
+    result["data"] = base64.b64encode(data).decode("ascii")
